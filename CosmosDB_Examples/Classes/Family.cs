@@ -32,7 +32,6 @@ namespace CosmosDB_Examples.Classes
             catch (CosmosException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
             {
                 ItemResponse<Family> andersenFamilyResponse = await cosmosDB.Container.CreateItemAsync<Family>(this, partitionKey);
-
                 Console.WriteLine("Created item in database with id: {0} Operation consumed {1} RUs.\n", andersenFamilyResponse.Resource.Id, andersenFamilyResponse.RequestCharge);
             }
         }
@@ -50,13 +49,10 @@ namespace CosmosDB_Examples.Classes
                 foreach (Family family in currentResultSet)
                 {
                     families.Add(family);
-                    Console.WriteLine("\tRead {0}\n", family);
-                    //turn to json
+                    Console.WriteLine("\tRead {0}\n", family);  //turn to json
                 }
             }
         }
-
-
 
 
         public override string ToString()
