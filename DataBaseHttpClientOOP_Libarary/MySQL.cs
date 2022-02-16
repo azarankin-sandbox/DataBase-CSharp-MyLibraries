@@ -4,7 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using MySql.Data.MySqlClient;
 
-namespace DataBaseOOP
+namespace DataBaseHttpClientOOP_Libarary
 {
     public class MySQL
     {
@@ -42,28 +42,24 @@ namespace DataBaseOOP
         ~MySQL() => ConnectClose();
 
         public void Procedure(string proc) { Quary(proc); Procedure(); }
-
         public void Procedure() { if (Cmd != null) Cmd.CommandType = CommandType.StoredProcedure; }
-
         public void ProcedureParameter<T>(string name, T value) => SetParameter<T>(name, value);
 
+        public bool ProceduteExecute() => QuaryExecute();
         public async Task<bool> ProceduteExecuteAsync() => await QuaryExecuteAsync();
 
-
         public void Quary(string stmQuary) { Stm = stmQuary; SetCmd(); }
-
         public void SetQuary(string stmQuary) => Quary(stmQuary);
 
-
         public void QuaryParameter<T>(string name, T value) => SetParameter(name, value);
-
         public void SetParameter<T>(string name, T value) => Cmd?.Parameters.AddWithValue(name, value);
 
 
+        public MySqlDataReader ProceduteExecuteMultyResults() => GetQueryMultyResults();
         public async Task<MySqlDataReader> ProceduteExecuteMultyResultsAsync() => await GetQueryMultyResultsAsync();
 
+        public bool QuaryExecute(string stmQuary) { Quary(stmQuary); return QuaryExecute(); }
         public async Task<bool> QuaryExecuteAsync(string stmQuary) { Quary(stmQuary); return await QuaryExecuteAsync(); }
-
 
         public bool QuaryExecute()  // inserts
         {
@@ -90,8 +86,6 @@ namespace DataBaseOOP
             NullifiedValues();
             return false;
         }
-
-
         public async Task<bool> QuaryExecuteAsync()  // inserts
         {
             try
@@ -118,7 +112,6 @@ namespace DataBaseOOP
             return false;
         }
 
-
         public MySqlDataReader GetQueryMultyResults() // selects
         {
             try
@@ -138,7 +131,6 @@ namespace DataBaseOOP
             TriesReset();
             return null;
         }
-
         public async Task<MySqlDataReader> GetQueryMultyResultsAsync() // selects
         {
             try
@@ -159,8 +151,6 @@ namespace DataBaseOOP
             return null;
         }
 
-
-
         public MySqlDataAdapter QuaryDataAdapter()
         {
             try
@@ -180,7 +170,6 @@ namespace DataBaseOOP
             TriesReset();
             return null;
         }
-
         public async Task<MySqlDataAdapter> QuaryDataAdapterAsync()
         {
             try
@@ -201,23 +190,19 @@ namespace DataBaseOOP
             return null;
         }
 
-        public string QuaryScalarExecute() { if (Stm == null) return "NoQuery"; string output = Cmd?.ExecuteScalar().ToString(); NullifiedValues(); return output; } //1 value data as string
+        public string QuaryScalarExecuteAsync() { if (Stm == null) return "NoQuery"; string output = Cmd?.ExecuteScalar().ToString(); NullifiedValues(); return output; } //1 value data as string
+        public async Task<string> QuaryScalarExecute() { if (Stm == null) return "NoQuery"; string output = (await Cmd?.ExecuteScalarAsync()).ToString(); NullifiedValues(); return output; } //1 value data as string
 
         public void ConnectClose() { if (Con != null && Con.State == ConnectionState.Open) { NullifiedValues(); Rdr = null; Con.Close(); } } //close connection to database
-
         private void SetCmd() => Cmd = ((Stm, Cmd) != (null, null) ? new MySqlCommand(Stm, Con) : null);
-
         private void NullifiedValues() { (Stm, Cmd) = (null, null); } //myview = null; //Check if you can dispose some of theme
-
         private string ConnectionString()
             => Server != null && UserId != null && Password != null && DataBase != null ? @$"server={Server};userid={UserId};password={Password};database={DataBase}" : null;
-
         private void ConnectionOpen()
         {
             if (ConnectionString() == null || Con != null && Con?.State != ConnectionState.Closed) { Console.WriteLine("Connection Fail: No connection sting"); return; }
             Con = new MySqlConnection(ConnectionString()); Con.Open(); SetCmd();
         }
-
         public void ConnectionReset() { if (Con != null && Con.State == ConnectionState.Open) { ConnectClose(); ConnectionOpen(); } } // recheck
 
     }
