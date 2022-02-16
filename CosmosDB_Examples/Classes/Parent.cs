@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CosmosDB_Examples.Classes
 {
-    public class CosmosDB_Examples
+    public class Parent
     {
         public string FamilyName { get; set; }
         public string FirstName { get; set; }
