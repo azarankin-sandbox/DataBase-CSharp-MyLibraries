@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Net;
 using Microsoft.Azure.Cosmos;
 using DataBaseHttpClientOOP_Libarary;
+using CosmosDB_Examples.Classes;
 namespace CosmosDB_Examples
 {
 
