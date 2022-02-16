@@ -16,9 +16,8 @@ namespace DataBaseHttpClientOOP_Libarary
         public CosmosClient CosmosClient;
         public Database Database;
         public Container Container;
-
-        //   public string DatabaseId;
-        //  public string ContainerId;
+        //public string DatabaseId;
+        //public string ContainerId;
 
         public CosmosDB() { }
         public CosmosDB(CosmosClient cosmosClient) => CosmosClient = cosmosClient;
@@ -40,10 +39,7 @@ namespace DataBaseHttpClientOOP_Libarary
             Console.WriteLine("Created Container: {0}\n", this.Container.Id);
         }
 
-
-
         public QueryDefinition Query(string sqlQueryText) => new QueryDefinition(sqlQueryText);
-
 
         public async Task DeleteThisDatabaseAsync()
         {
@@ -53,7 +49,6 @@ namespace DataBaseHttpClientOOP_Libarary
             //CosmosClient.Dispose();// Delete the database and dispose of the Cosmos Client instance
         }
 
-
         public async Task DeleteDatabaseAsync(string databaseId)
         {
             Database database = CosmosClient.GetDatabase(databaseId);
@@ -61,7 +56,6 @@ namespace DataBaseHttpClientOOP_Libarary
             Console.WriteLine("Deleted Database: {0}\n", databaseId);
             //CosmosClient.Dispose();// Delete the database and dispose of the Cosmos Client instance
         }
-
 
         public async Task ScaleContainerAsync()
         {
