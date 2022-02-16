@@ -8,11 +8,10 @@ namespace DataBaseHttpClientOOP_Libarary
 {
     public class MySQL
     {
-        //Connection string get\set
-        public string Server { get { return _server; } set { _server = value; ConnectionReset(); } }
-        public string UserId { get { return _userId; } set { _userId = value; ConnectionReset(); } }
-        public string Password { private get { return _password; } set { _password = value; ConnectionReset(); } }
-        public string DataBase { get { return _dataBase; } set { _dataBase = value; ConnectionReset(); } }
+        private string _server;
+        private string _userId;
+        private string _password;
+        private string _dataBase;
 
         private MySqlCommand Cmd { get; set; }
         private string Stm { get; set; }
@@ -20,11 +19,11 @@ namespace DataBaseHttpClientOOP_Libarary
         private MySqlDataAdapter Dar { get; set; } //Sync
         private MySqlConnection Con { get; set; }
 
-
-        private string _server;
-        private string _userId;
-        private string _password;
-        private string _dataBase;
+        //Connection string get\set
+        public string Server { get { return _server; } set { _server = value; ConnectionReset(); } }
+        public string UserId { get { return _userId; } set { _userId = value; ConnectionReset(); } }
+        public string Password { private get { return _password; } set { _password = value; ConnectionReset(); } }
+        public string DataBase { get { return _dataBase; } set { _dataBase = value; ConnectionReset(); } }
 
         /// <summary>
         /// Tries Counter
@@ -53,7 +52,6 @@ namespace DataBaseHttpClientOOP_Libarary
 
         public void QuaryParameter<T>(string name, T value) => SetParameter(name, value);
         public void SetParameter<T>(string name, T value) => Cmd?.Parameters.AddWithValue(name, value);
-
 
         public MySqlDataReader ProceduteExecuteMultyResults() => GetQueryMultyResults();
         public async Task<MySqlDataReader> ProceduteExecuteMultyResultsAsync() => await GetQueryMultyResultsAsync();
