@@ -18,11 +18,11 @@ namespace DataBaseHttpClientOOP_Libarary
         private IMongoDatabase Database { get; set; }
         private IMongoCollection<BsonDocument> DBCollection { get; set; }
 
-        private string _mongoConnectionString = "mongodb://localhost:27017/?readPreference=primary&appname=MongoDB%20Compass&directConnection=true&ssl=false";
-        private string _databaseString = "university";
-        private string _collectionString = "Students";
+        private string _mongoConnectionString; //= "mongodb://localhost:27017/?readPreference=primary&appname=MongoDB%20Compass&directConnection=true&ssl=false";
+        private string _databaseString;// = "university";
+        private string _collectionString;// = "Students";
 
-        public MongoDb() => ConnectionOpen();
+        //public MongoDb() => ConnectionOpen(); //to delete default value
         public MongoDb(string connectionString, string databaseString, string collectionString)
         {
             (_mongoConnectionString, _databaseString, _collectionString) = (connectionString, databaseString, collectionString);
